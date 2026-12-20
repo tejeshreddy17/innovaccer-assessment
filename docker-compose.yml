@@ -1,0 +1,15 @@
+services:
+  innovaccer-db:
+    image: mysql:8.1.0
+    container_name: innovaccer-db
+    ports:
+      - '${DATABASE_PORT}:3306'
+    volumes:
+      - innovaccer-db-data:/var/lib/mysql
+      - ./seed-data/innovaccer:/docker-entrypoint-initdb.d
+      - ./seed-data/custom-config:/etc/mysql/conf.d
+    environment:
+      MYSQL_DATABASE: ${DATABASE_NAME}
+      MYSQL_ROOT_PASSWORD: ${DATABASE_PASSWORD}
+volumes:
+  innovaccer-db-data:
