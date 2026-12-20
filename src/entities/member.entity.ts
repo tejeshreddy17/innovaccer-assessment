@@ -46,16 +46,26 @@ export class Member {
   @Column({ type: 'varchar', name: 'open_gaps', length: 255 })
   openGaps: string;
 
-  @Column({ type: 'varchar', name: 'last_contact_at', length: 255 })
-  lastContactAt: string;
+  @Column({ type: 'datetime', name: 'last_contact_at', nullable: true })
+  lastContactAt: Date;
 
-  @Column({ type: 'varchar', name: 'deceased_date', length: 255 })
-  deceasedDate: string;
+  @Column({ type: 'datetime', name: 'deceased_date', nullable: true })
+  deceasedDate?: Date | null;
 
-  @Column({ type: 'varchar', name: 'last_contact_outcome', length: 255 })
+  @Column({
+    type: 'varchar',
+    name: 'last_contact_outcome',
+    length: 255,
+    nullable: true,
+  })
   lastContactOutcome: string;
 
-  @Column({ type: 'varchar', name: 'outreach_opt_out', length: 255 })
+  @Column({
+    type: 'varchar',
+    name: 'outreach_opt_out',
+    length: 255,
+    nullable: true,
+  })
   outreachOptOut: string;
 
   @Column('datetime', { name: 'created_at' })
@@ -73,4 +83,12 @@ export class Member {
     this.createdAt = now;
     this.updatedAt = now;
   }
+
+  @BeforeUpdate()
+  setDatesBeforeUpdate() {
+    this.updatedAt = new Date();
+  }
+
+  @Column({ type: 'varchar', name: 'status', length: 255, default: 'Pending' })
+  status: 'Pending' | 'Processed' | 'Failed';
 }

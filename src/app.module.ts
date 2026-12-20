@@ -7,10 +7,12 @@ import { AppService } from './app.service.js';
 import { IngestionRecord } from './entities/ingestion-record.entity.js';
 import { IngestMemberDataService } from './cron.service.js';
 import { Member } from './entities/member.entity.js';
+import { Claim } from './entities/claim.entity.js';
+import { GoldenRecord } from './entities/golden-record.entity.js';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([IngestionRecord, Member]),
+    TypeOrmModule.forFeature([IngestionRecord, Member, Claim, GoldenRecord]),
     ConfigModule.forRoot({ isGlobal: true }),
     ScheduleModule.forRoot(),
     TypeOrmModule.forRootAsync({

@@ -17,7 +17,7 @@ const cliLogger: Logger = {
   },
   logQuerySlow() {},
   logQueryError(error, query, parameters) {
-    console.error('Query failed:', query, parameters ?? [], error);
+    console.error('Query failed:');
   },
   logMigration(message) {
     console.log(message);

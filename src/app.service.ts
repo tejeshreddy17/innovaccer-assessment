@@ -2,14 +2,26 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { Repository } from 'typeorm';
+import { Not, Repository } from 'typeorm';
 import { IngestionRecord } from './entities/ingestion-record.entity.js';
+import { GoldenRecord } from './entities/golden-record.entity.js';
+import { Member } from './entities/member.entity.js';
+import { Claim } from './entities/claim.entity.js';
 
 @Injectable()
 export class AppService {
   constructor(
     @InjectRepository(IngestionRecord)
     private ingestionRecord: Repository<IngestionRecord>,
+
+    @InjectRepository(GoldenRecord)
+    private goldenRecordRepository: Repository<GoldenRecord>,
+
+    @InjectRepository(Member)
+    private memberRepository: Repository<Member>,
+
+    @InjectRepository(Claim)
+    private claimRepository: Repository<Claim>,
   ) {}
   async getHealth(): Promise<{ msg: string }> {
     return { msg: 'Server is running' };
@@ -31,7 +43,7 @@ export class AppService {
       process.cwd(),
       'src',
       'seed-data',
-      'members_page_1.json',
+      'members_page_2.json',
     );
 
     const filePath3 = join(
@@ -73,6 +85,109 @@ export class AppService {
 
     await this.ingestionRecord.save(ingestionRecords);
 
-    return { msg: 'Server is healthy and ready to ingest' };
+    return { msg: 'Data ingested successfully' };
+  }
+
+  async lookupMember(memberKey: string): Promise<GoldenRecord | null> {
+    const goldenRecord = await this.goldenRecordRepository.findOne({
+      where: {
+        memberKey,
+      },
+    });
+
+    if (!goldenRecord) {
+      return null;
+    }
+
+    if (goldenRecord.deceasedDate && goldenRecord.deceasedDate < new Date()) {
+      (goldenRecord as unknown as any)['isDeceased'] = `${'Yes'}`;
+    } else {
+      (goldenRecord as unknown as any)['isDeceased'] = `${'No'}`;
+    }
+
+    return goldenRecord;
+  }
+
+  async lookupByCareManager(careManager: string): Promise<GoldenRecord[] | []> {
+    const goldenRecords = await this.goldenRecordRepository.find({
+      where: {
+        careManager,
+      },
+    });
+
+    return goldenRecords.map((goldenRecord) => {
+      return {
+        ...goldenRecord,
+        isDeceased:
+          goldenRecord.deceasedDate && goldenRecord.deceasedDate < new Date()
+            ? 'Yes'
+            : 'No',
+      };
+    });
+  }
+
+  async status(): Promise<{
+    ingestionPending: number;
+    ingestionProcessed: number;
+    membersPending: number;
+    membersProcessed: number;
+    claimsPending: number;
+    claimsProcessed: number;
+  }> {
+    const ingestionPending = await this.ingestionRecord.count({
+      where: {
+        status: 'Pending',
+      },
+    });
+
+    const ingestionProcessed = await this.ingestionRecord.count({
+      where: {
+        status: 'Processed',
+      },
+    });
+
+    const membersPending = await this.memberRepository.count({
+      where: {
+        status: 'Pending',
+      },
+    });
+
+    const claimsPending = await this.claimRepository.count({
+      where: {
+        status: 'Pending',
+      },
+    });
+
+    const claimsProcessed = await this.claimRepository.count({
+      where: {
+        status: 'Processed',
+      },
+    });
+
+    const membersProcessed = await this.memberRepository.count({
+      where: {
+        status: 'Processed',
+      },
+    });
+
+    return {
+      ingestionPending,
+      ingestionProcessed,
+      membersPending,
+      membersProcessed,
+      claimsPending,
+      claimsProcessed,
+    };
+  }
+
+  async lookupPriorityMembers(count: number): Promise<GoldenRecord[] | []> {
+    const goldenRecords = await this.goldenRecordRepository.find({
+      order: {
+        priorityScore: 'DESC',
+      },
+      take: count,
+    });
+
+    return goldenRecords;
   }
 }
