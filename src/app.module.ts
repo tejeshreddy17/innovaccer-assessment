@@ -1,12 +1,18 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { ScheduleModule } from '@nestjs/schedule';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { IngestionRecord } from './entities/ingestion-record.entity.js';
+import { IngestMemberDataService } from './cron.service.js';
+import { Member } from './entities/member.entity.js';
 
 @Module({
   imports: [
+    TypeOrmModule.forFeature([IngestionRecord, Member]),
     ConfigModule.forRoot({ isGlobal: true }),
+    ScheduleModule.forRoot(),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory(config: ConfigService) {
@@ -20,12 +26,12 @@ import { AppService } from './app.service.js';
           extra: { allowPublicKeyRetrieval: true },
           entities: ['dist/**/*.entity.js'], // This is used for yarn migration:generate
           migrations: ['dist/db/migrations/*.js'],
-          logging: true,
+          logging: false,
         };
       },
     }),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, IngestMemberDataService],
 })
 export class AppModule {}

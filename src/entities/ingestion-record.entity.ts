@@ -14,10 +14,19 @@ export class IngestionRecord {
   @Column({ type: 'text', name: 'payload' })
   payload: string;
 
+  @Column({ type: 'varchar', length: 20, name: 'status', default: 'Pending' })
+  status: 'Pending' | 'Processed' | 'Duplicate';
+
+  @Column({ type: 'varchar', name: 'tenant', length: 255, nullable: true })
+  tenant: string;
+
   @Column('datetime', { name: 'created_at' })
   createdAt: Date;
 
-  @Column('datetime', { name: 'created_at' })
+  @Column('datetime', { name: 'processed_at', nullable: true })
+  processedAt: Date;
+
+  @Column('datetime', { name: 'updated_at' })
   updatedAt: Date;
 
   @BeforeInsert()
