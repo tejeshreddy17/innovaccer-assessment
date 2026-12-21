@@ -195,7 +195,7 @@ export class IngestMemberDataService {
         }
 
         if (
-          goldenRecord.schemaVersion &&
+          goldenRecord.schemaVersion === null &&
           member.schemaVersion &&
           goldenRecord.schemaVersion !== member.schemaVersion &&
           member.schemaVersion === '2'
