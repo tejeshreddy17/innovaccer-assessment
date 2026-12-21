@@ -23,8 +23,8 @@
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
-    "migration:create": "yarn build && npx typeorm migration:create",
-    "migration:generate": "yarn build && typeorm migration:generate -d dist/db/data-source.js --esm",
+    "migration:create": "sh -c 'typeorm migration:create src/db/migrations/$(basename \"${1:?usage: yarn migration:create <Name>}\")' --",
+    "migration:generate": "yarn build && sh -c 'typeorm migration:generate -d dist/db/data-source.js --esm src/db/migrations/$(basename \"${1:?usage: yarn migration:generate <Name>}\")' --",
     "migration:run": "rm -rf dist && yarn build && typeorm migration:run -d dist/db/data-source.js",
     "migration:revert": "yarn build && typeorm migration:revert -d dist/db/data-source.js"
   },

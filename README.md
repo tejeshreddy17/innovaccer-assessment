@@ -83,11 +83,13 @@ npm run start:prod
 ## Database migrations
 
 ```bash
-npm run migration:generate -- src/db/migrations/<MigrationName>   # generate from entity changes
-npm run migration:create -- src/db/migrations/<MigrationName>     # create an empty migration
-npm run migration:run                                              # apply migrations
-npm run migration:revert                                           # revert the last migration
+yarn migration:generate <MigrationName>   # generate from entity changes
+yarn migration:create <MigrationName>     # create an empty migration
+yarn migration:run                        # apply migrations
+yarn migration:revert                     # revert the last migration
 ```
+
+New migrations are always written to `src/db/migrations/`, so they are compiled into `dist/db/migrations/` and picked up by `migration:run`.
 
 ## linting
 

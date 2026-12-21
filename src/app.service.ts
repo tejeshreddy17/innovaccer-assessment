@@ -53,13 +53,28 @@ export class AppService {
       'recent_claims.json',
     );
 
+    const filePath4 = join(
+      process.cwd(),
+      'src',
+      'seed-data',
+      'members_v2_sample.json',
+    );
+
     const ingestionData1 = await readFile(filePath1, 'utf-8');
     const ingestionData2 = await readFile(filePath2, 'utf-8');
     const ingestionData3 = await readFile(filePath3, 'utf-8');
 
+    const ingestionData4 = await readFile(filePath4, 'utf-8');
+
     const totalIngestionData = [
       ...JSON.parse(ingestionData1).data,
       ...JSON.parse(ingestionData2).data,
+      ...JSON.parse(ingestionData4).data.map((record: any) => {
+        return {
+          ...record,
+          schema_version: JSON.parse(ingestionData4).schema_version,
+        };
+      }),
     ];
 
     const ingestionRecords: IngestionRecord[] = [];

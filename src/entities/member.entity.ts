@@ -47,10 +47,18 @@ export class Member {
   openGaps: string;
 
   @Column({ type: 'datetime', name: 'last_contact_at', nullable: true })
-  lastContactAt: Date;
+  lastContactAt: Date | null;
 
   @Column({ type: 'datetime', name: 'deceased_date', nullable: true })
   deceasedDate?: Date | null;
+
+  @Column({
+    type: 'varchar',
+    name: 'schema_version',
+    length: 255,
+    nullable: true,
+  })
+  schemaVersion: string | null;
 
   @Column({
     type: 'varchar',
@@ -67,6 +75,9 @@ export class Member {
     nullable: true,
   })
   outreachOptOut: string;
+
+  @Column('datetime', { name: 'source_updated_at', nullable: true })
+  sourceUpdatedAt: Date;
 
   @Column('datetime', { name: 'created_at' })
   createdAt: Date;

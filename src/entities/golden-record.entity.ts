@@ -5,11 +5,32 @@ export class GoldenRecord {
   @PrimaryGeneratedColumn({ type: 'int', name: 'id' })
   id: number;
 
+  @Column({ type: 'varchar', name: 'first_name', length: 255 })
+  firstName: string;
+
+  @Column({ type: 'varchar', name: 'last_name', length: 255 })
+  lastName: string;
+
+  @Column({ type: 'varchar', name: 'sex', length: 255 })
+  sex: string;
+
+  @Column({ type: 'int', name: 'birth_year' })
+  birthYear: number;
+
+  @Column({ type: 'varchar', name: 'preferred_language', length: 255 })
+  preferredLanguage: string;
+
+  @Column({ type: 'varchar', name: 'phone', length: 255 })
+  phone: string;
+
   @Column({ type: 'varchar', name: 'member_key', length: 255 })
   memberKey: string;
 
   @Column({ type: 'varchar', name: 'tenant', length: 255 })
   tenant: string;
+
+  @Column({ type: 'varchar', name: 'risk_level', length: 255 })
+  riskLevel: string;
 
   @Column({
     type: 'varchar',
@@ -26,10 +47,21 @@ export class GoldenRecord {
   closeGaps: string;
 
   @Column({ type: 'datetime', name: 'last_contact_at', nullable: true })
-  lastContactAt: Date;
+  lastContactAt: Date | null;
 
   @Column({ type: 'datetime', name: 'deceased_date', nullable: true })
   deceasedDate?: Date | null;
+
+  @Column({ type: 'datetime', name: 'source_updated_at', nullable: true })
+  sourceUpdatedAt?: Date | null;
+
+  @Column({
+    type: 'varchar',
+    name: 'schema_version',
+    length: 255,
+    nullable: true,
+  })
+  schemaVersion: string | null;
 
   @Column({
     type: 'varchar',

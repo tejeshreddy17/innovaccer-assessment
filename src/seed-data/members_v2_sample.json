@@ -1,0 +1,110 @@
+{
+  "schema_version": "2",
+  "next_cursor": null,
+  "data": [
+    {
+      "source_member_id": "SYN-M-586991",
+      "name": { "given": "Rosa", "family": "Kettering" },
+      "sex": "F",
+      "birth_year": 1951,
+      "preferred_language": "es",
+      "phone": "317-555-0142",
+      "care_manager": "Jackson D.",
+      "risk_tier": 4,
+      "care_gaps": [
+        { "measure": "BCS-E", "status": "open" },
+        { "measure": "CBP", "status": "open" }
+      ],
+      "last_contact": { "at": "2026-10-02T14:10:00Z", "outcome": "voicemail" },
+      "consent": {
+        "outreach": { "status": "active", "updated_at": "2026-06-01T00:00:00Z" }
+      },
+      "vital_status": { "deceased": false, "deceased_on": null },
+      "source_updated_at": "2026-12-17T09:00:00Z"
+    },
+    {
+      "source_member_id": "SYN-M-436727",
+      "name": { "given": "Dale", "family": "Ostrowski" },
+      "sex": "M",
+      "birth_year": 1948,
+      "preferred_language": "en",
+      "phone": "812-555-0177",
+      "care_manager": "Jackson D.",
+      "risk_tier": 3,
+      "care_gaps": [{ "measure": "EED", "status": "open" }],
+      "last_contact": { "at": null, "outcome": null },
+      "consent": {
+        "outreach": {
+          "status": "opted_out",
+          "updated_at": "2026-12-16T18:22:00Z"
+        }
+      },
+      "vital_status": { "deceased": false, "deceased_on": null },
+      "source_updated_at": "2026-12-17T09:00:00Z"
+    },
+    {
+      "source_member_id": "SYN-M-806717",
+      "name": { "given": "Wen", "family": "Halvorsen" },
+      "sex": "F",
+      "birth_year": 1956,
+      "preferred_language": "en",
+      "phone": "260-555-0119",
+      "care_manager": "Jackson D.",
+      "risk_tier": 3,
+      "care_gaps": [
+        { "measure": "BCS-E", "status": "open" },
+        { "measure": "EED", "status": "open" }
+      ],
+      "last_contact": { "at": "2026-09-20T15:00:00Z", "outcome": "reached" },
+      "consent": { "outreach": { "status": "unknown", "updated_at": null } },
+      "vital_status": { "deceased": false, "deceased_on": null },
+      "source_updated_at": "2026-12-17T09:00:00Z"
+    },
+    {
+      "source_member_id": "SYN-M-003138",
+      "name": { "given": "Amos", "family": "Treadwell" },
+      "sex": "M",
+      "birth_year": 1944,
+      "preferred_language": "en",
+      "phone": "317-555-0163",
+      "care_manager": "Jackson D.",
+      "risk_tier": 4,
+      "care_gaps": [
+        { "measure": "EED", "status": "closed" },
+        { "measure": "CBP", "status": "open" }
+      ],
+      "last_contact": {
+        "at": "2026-11-03T16:40:00Z",
+        "outcome": "wrong_number"
+      },
+      "consent": {
+        "outreach": { "status": "active", "updated_at": "2025-11-01T00:00:00Z" }
+      },
+      "vital_status": { "deceased": true, "deceased_on": "2026-12-09" },
+      "source_updated_at": "2026-12-17T09:00:00Z"
+    },
+    {
+      "source_member_id": "SYN-M-268664",
+      "name": { "given": "Lena", "family": "Brightwater" },
+      "sex": "F",
+      "birth_year": 1953,
+      "preferred_language": "es",
+      "phone": "",
+      "care_manager": "Jackson D.",
+      "risk_tier": 4,
+      "care_gaps": [
+        { "measure": "EED", "status": "open" },
+        { "measure": "BCS-E", "status": "open" }
+      ],
+      "last_contact": {
+        "at": "2026-08-11T13:00:00-05:00",
+        "outcome": "voicemail"
+      },
+      "consent": {
+        "outreach": { "status": "active", "updated_at": "2026-03-04T00:00:00Z" }
+      },
+      "vital_status": { "deceased": false, "deceased_on": null },
+      "source_updated_at": "2026-12-17T09:00:00Z"
+    }
+  ]
+}
