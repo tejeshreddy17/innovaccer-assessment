@@ -216,8 +216,6 @@ export class IngestMemberDataService {
           continue;
         }
 
-        goldenRecord.openGaps = member.openGaps;
-
         if (member.lastContactAt && goldenRecord.lastContactAt) {
           goldenRecord.lastContactAt =
             member.lastContactAt > goldenRecord.lastContactAt
